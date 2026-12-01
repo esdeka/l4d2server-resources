@@ -434,7 +434,7 @@
 !/left4dead2/addons/sourcemod/plugins/l4d_bot_healing.smx
 
 # Survivor Bot AI Improver 1.5.1k (04-Aug-2025) 
-# needs actions
+# needs actions and command buffer fix for default cvars buffer overload
 # https://forums.alliedmods.net/showthread.php?t=342872
 # fork https://forums.alliedmods.net/showthread.php?p=2809581#post2809581
 !/left4dead2/addons/sourcemod/data/ib_data.cfg
@@ -444,6 +444,11 @@
 !/left4dead2/addons/sourcemod/scripting/ib
 !/left4dead2/addons/sourcemod/scripting/ib/voc_cmd.sp
 !/left4dead2/cfg/sourcemod/l4d2_improved_bots.cfg
+
+# Command and ConVar - Buffer Overflow Fixer (2.11) [20-Jun-2026]
+# https://forums.alliedmods.net/showthread.php?t=309656
+!/left4dead2/addons/sourcemod/gamedata/command_buffer.games.txt
+!/left4dead2/addons/sourcemod/plugins/command_buffer.smx
 
 # L4D1/2 Drop Secondary (2.9-2026/7/25) by HarryPotter
 # https://forums.alliedmods.net/showthread.php?p=2771623#post2771623
