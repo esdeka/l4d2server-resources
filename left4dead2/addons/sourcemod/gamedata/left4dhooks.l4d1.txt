@@ -1101,6 +1101,21 @@
 				"this"			"entity"
 			}
 
+			"L4DD::CTerrorPlayer::SetClass"
+			{
+				"signature"		"CTerrorPlayer::SetClass"
+				"callconv"		"thiscall"
+				"return"		"void"
+				"this"			"entity"
+				"arguments"
+				{
+					"a1"
+					{
+						"type"	"int"
+					}
+				}
+			}
+
 			"L4DD::CTerrorPlayer::MaterializeFromGhost"
 			{
 				"signature"		"CTerrorPlayer::MaterializeFromGhost"
@@ -1485,6 +1500,15 @@
 			}
 
 			/*
+			* CBaseEntity::AcceptInput(char const*, CBaseEntity*, CBaseEntity*, variant_t, int)
+			*/
+			"CBaseEntity::AcceptInput"
+			{
+				"windows"	"37"
+				"linux"		"38"
+			}
+
+			/*
 			* CTerrorPlayer::Deafen(float,float,float)
 			*/
 			"CTerrorPlayer::Deafen"
@@ -1555,6 +1579,13 @@
 			{
 				"windows"	"928"
 				"linux"		"948"
+			}
+
+			// FindSendPropInfo(“CTerrorPlayer", "m_scrimmageSphereCenter") - 4
+			"CTerrorPlayer::m_flBecomeGhostAt"
+			{
+				"windows"	"6544"
+				"linux"		"6564"
 			}
 
 			"m_rescueCheckTimer"
@@ -1753,6 +1784,11 @@
 			{
 				"windows"	"2196"
 				"linux"		"2196"
+			}
+			"L4D2IntWeapon_AmmoType"
+			{
+				"windows"	"1808"
+				"linux"		"1808"
 			}
 
 			// L4D2FloatWeapon

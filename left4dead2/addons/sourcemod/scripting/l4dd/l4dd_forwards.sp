@@ -142,6 +142,8 @@ GlobalForward g_hFWD_SurvivorBot_UseHealingItems;
 GlobalForward g_hFWD_SurvivorBot_FindScavengeItem_Post;
 GlobalForward g_hFWD_BossZombiePlayerBot_ChooseVictim_Pre;
 GlobalForward g_hFWD_BossZombiePlayerBot_ChooseVictim_Post;
+GlobalForward g_hFWD_CTerrorPlayer_SetClass;
+GlobalForward g_hFWD_CTerrorPlayer_SetClass_Post;
 GlobalForward g_hFWD_CTerrorPlayer_MaterializeFromGhost_Pre;
 GlobalForward g_hFWD_CTerrorPlayer_MaterializeFromGhost_Post;
 GlobalForward g_hFWD_CTerrorPlayer_MaterializeFromGhost_PostHandled;
@@ -460,6 +462,8 @@ void SetupDetours(GameData hGameData = null)
 	CreateDetour(hGameData,			DTR_SurvivorBot_FindScavengeItem_Pre,						DTR_SurvivorBot_FindScavengeItem_Post,						"L4DD::SurvivorBot::FindScavengeItem",								"L4D2_OnFindScavengeItem");
 	CreateDetour(hGameData,			DTR_BossZombiePlayerBot_ChooseVictim_Pre,					DTR_BossZombiePlayerBot_ChooseVictim_Post,					"L4DD::BossZombiePlayerBot::ChooseVictim",							"L4D2_OnChooseVictim_Pre");
 	CreateDetour(hGameData,			DTR_BossZombiePlayerBot_ChooseVictim_Pre,					DTR_BossZombiePlayerBot_ChooseVictim_Post,					"L4DD::BossZombiePlayerBot::ChooseVictim",							"L4D2_OnChooseVictim",							true);
+	CreateDetour(hGameData,			DTR_CTerrorPlayer_SetClass,									DTR_CTerrorPlayer_SetClass_Post,							"L4DD::CTerrorPlayer::SetClass",									"L4D_OnSetClass");
+	CreateDetour(hGameData,			DTR_CTerrorPlayer_SetClass,									DTR_CTerrorPlayer_SetClass_Post,							"L4DD::CTerrorPlayer::SetClass",									"L4D_OnSetClass_Post",							true);
 	CreateDetour(hGameData,			DTR_CTerrorPlayer_MaterializeFromGhost_Pre,					DTR_CTerrorPlayer_MaterializeFromGhost_Post,				"L4DD::CTerrorPlayer::MaterializeFromGhost",						"L4D_OnMaterializeFromGhostPre");
 	CreateDetour(hGameData,			DTR_CTerrorPlayer_MaterializeFromGhost_Pre,					DTR_CTerrorPlayer_MaterializeFromGhost_Post,				"L4DD::CTerrorPlayer::MaterializeFromGhost",						"L4D_OnMaterializeFromGhost",					true);
 	iPipebombPrjIndex = g_iSmallIndex;
@@ -2005,6 +2009,10 @@ MRESReturn DTR_ZombieManager_ReplaceTank(DHookReturn hReturn, DHookParam hParams
 MRESReturn DTR_CTankClaw_DoSwing_Pre(int pThis) // Forward "L4D_TankClaw_DoSwing_Pre"
 {
 	//PrintToServer("##### DTR_CTankClaw_DoSwing_Pre");
+	static char sTemp[32];
+	GetEdictClassname(pThis, sTemp, sizeof(sTemp));
+	if( strcmp(sTemp, "weapon_tank_claw") != 0 ) return MRES_Ignored;
+
 	int tank = GetEntPropEnt(pThis, Prop_Data, "m_hOwner");
 
 	Call_StartForward(g_hFWD_CTankClaw_DoSwing_Pre);
@@ -2018,6 +2026,10 @@ MRESReturn DTR_CTankClaw_DoSwing_Pre(int pThis) // Forward "L4D_TankClaw_DoSwing
 MRESReturn DTR_CTankClaw_DoSwing_Post(int pThis) // Forward "L4D_TankClaw_DoSwing_Post"
 {
 	//PrintToServer("##### DTR_CTankClaw_DoSwing_Post");
+	static char sTemp[32];
+	GetEdictClassname(pThis, sTemp, sizeof(sTemp));
+	if( strcmp(sTemp, "weapon_tank_claw") != 0 ) return MRES_Ignored;
+
 	int tank = GetEntPropEnt(pThis, Prop_Data, "m_hOwner");
 
 	Call_StartForward(g_hFWD_CTankClaw_DoSwing_Post);
@@ -3533,11 +3545,36 @@ MRESReturn DTR_CTerrorPlayer_OnIncapacitatedAsSurvivor(int pThis, DHookReturn hR
 	//PrintToServer("##### DTR_CTerrorPlayer_OnIncapacitatedAsSurvivor");
 	g_bBlock_CTerrorPlayer_OnIncapacitatedAsSurvivor = false;
 
-	int inflictor = hParams.GetObjectVar(1, 48, ObjectValueType_EhandlePtr);
-	int attacker = hParams.GetObjectVar(1, 52, ObjectValueType_EhandlePtr);
-	int weapon = hParams.GetObjectVar(1, 56, ObjectValueType_Ehandle);
-	float damage = hParams.GetObjectVar(1, 60, ObjectValueType_Float);
-	int damagetype = hParams.GetObjectVar(1, 72, ObjectValueType_Int);
+	int inflictor;
+	int attacker;
+	int weapon;
+	float damage;
+	int damagetype;
+
+	if( g_bLeft4Dead2 )
+	{
+		inflictor = hParams.GetObjectVar(1, 48, ObjectValueType_EhandlePtr);
+		attacker = hParams.GetObjectVar(1, 52, ObjectValueType_EhandlePtr);
+		weapon = hParams.GetObjectVar(1, 56, ObjectValueType_Ehandle);
+		damage = hParams.GetObjectVar(1, 60, ObjectValueType_Float);
+		damagetype = hParams.GetObjectVar(1, 72, ObjectValueType_Int);
+	}
+	else
+	{
+		inflictor = hParams.GetObjectVar(1, 36, ObjectValueType_EhandlePtr);
+		attacker = hParams.GetObjectVar(1, 40, ObjectValueType_EhandlePtr);
+		damage = hParams.GetObjectVar(1, 44, ObjectValueType_Float);
+		damagetype = hParams.GetObjectVar(1, 56, ObjectValueType_Int);
+
+		if( attacker > 0 && attacker <= MaxClients && IsClientInGame(attacker) )
+		{
+			weapon = GetEntPropEnt(attacker, Prop_Send, "m_hActiveWeapon");
+		}
+		else
+		{
+			weapon = -1;
+		}
+	}
 
 	Action aResult = Plugin_Continue;
 	Call_StartForward(g_hFWD_CTerrorPlayer_OnIncapacitatedAsSurvivor);
@@ -3559,11 +3596,22 @@ MRESReturn DTR_CTerrorPlayer_OnIncapacitatedAsSurvivor(int pThis, DHookReturn hR
 
 	if( aResult == Plugin_Changed )
 	{
-		hParams.SetObjectVar(1, 48, ObjectValueType_EhandlePtr, inflictor);
-		hParams.SetObjectVar(1, 52, ObjectValueType_EhandlePtr, attacker);
-		hParams.SetObjectVar(1, 56, ObjectValueType_Ehandle, weapon);
-		hParams.SetObjectVar(1, 60, ObjectValueType_Float, damage);
-		hParams.SetObjectVar(1, 72, ObjectValueType_Int, damagetype);
+		if( g_bLeft4Dead2 )
+		{
+			hParams.SetObjectVar(1, 48, ObjectValueType_EhandlePtr, inflictor);
+			hParams.SetObjectVar(1, 52, ObjectValueType_EhandlePtr, attacker);
+			hParams.SetObjectVar(1, 56, ObjectValueType_Ehandle, weapon);
+			hParams.SetObjectVar(1, 60, ObjectValueType_Float, damage);
+			hParams.SetObjectVar(1, 72, ObjectValueType_Int, damagetype);
+		}
+		else
+		{
+			hParams.SetObjectVar(1, 36, ObjectValueType_EhandlePtr, inflictor);
+			hParams.SetObjectVar(1, 40, ObjectValueType_EhandlePtr, attacker);
+			hParams.SetObjectVar(1, 44, ObjectValueType_Float, damage);
+			hParams.SetObjectVar(1, 56, ObjectValueType_Int, damagetype);
+		}
+
 		return MRES_ChangedHandled;
 	}
 
@@ -3572,11 +3620,36 @@ MRESReturn DTR_CTerrorPlayer_OnIncapacitatedAsSurvivor(int pThis, DHookReturn hR
 
 MRESReturn DTR_CTerrorPlayer_OnIncapacitatedAsSurvivor_Post(int pThis, DHookReturn hReturn, DHookParam hParams) // Forward "L4D_OnIncapacitated_Post" abd "L4D_OnIncapacitated_PostHandled"
 {
-	int inflictor = hParams.GetObjectVar(1, 48, ObjectValueType_EhandlePtr);
-	int attacker = hParams.GetObjectVar(1, 52, ObjectValueType_EhandlePtr);
-	int weapon = hParams.GetObjectVar(1, 56, ObjectValueType_Ehandle);
-	float damage = hParams.GetObjectVar(1, 60, ObjectValueType_Float);
-	int damagetype = hParams.GetObjectVar(1, 72, ObjectValueType_Int);
+	int inflictor;
+	int attacker;
+	int weapon;
+	float damage;
+	int damagetype;
+
+	if( g_bLeft4Dead2 )
+	{
+		inflictor = hParams.GetObjectVar(1, 48, ObjectValueType_EhandlePtr);
+		attacker = hParams.GetObjectVar(1, 52, ObjectValueType_EhandlePtr);
+		weapon = hParams.GetObjectVar(1, 56, ObjectValueType_Ehandle);
+		damage = hParams.GetObjectVar(1, 60, ObjectValueType_Float);
+		damagetype = hParams.GetObjectVar(1, 72, ObjectValueType_Int);
+	}
+	else
+	{
+		inflictor = hParams.GetObjectVar(1, 36, ObjectValueType_EhandlePtr);
+		attacker = hParams.GetObjectVar(1, 40, ObjectValueType_EhandlePtr);
+		damage = hParams.GetObjectVar(1, 44, ObjectValueType_Float);
+		damagetype = hParams.GetObjectVar(1, 56, ObjectValueType_Int);
+
+		if( attacker > 0 && attacker <= MaxClients && IsClientInGame(attacker) )
+		{
+			weapon = GetEntPropEnt(attacker, Prop_Send, "m_hActiveWeapon");
+		}
+		else
+		{
+			weapon = -1;
+		}
+	}
 
 	Call_StartForward(g_bBlock_CTerrorPlayer_OnIncapacitatedAsSurvivor ? g_hFWD_CTerrorPlayer_OnIncapacitatedAsSurvivor_PostHandled : g_hFWD_CTerrorPlayer_OnIncapacitatedAsSurvivor_Post);
 	Call_PushCell(pThis);
@@ -3852,6 +3925,43 @@ MRESReturn DTR_BossZombiePlayerBot_ChooseVictim_Post(int client, DHookReturn hRe
 		hReturn.Value = a1;
 		return MRES_Supercede;
 	}
+
+	return MRES_Ignored;
+}
+
+MRESReturn DTR_CTerrorPlayer_SetClass(int client, DHookParam hParams) // Forward "L4D_OnSetClass"
+{
+	//PrintToServer("##### DTR_CTerrorPlayer_SetClass");
+	if( client == -1 ) return MRES_Ignored;
+
+	int class = hParams.Get(1);
+
+	Action aResult = Plugin_Continue;
+	Call_StartForward(g_hFWD_CTerrorPlayer_SetClass);
+	Call_PushCell(client);
+	Call_PushCellRef(class);
+	Call_Finish(aResult);
+
+	if( aResult == Plugin_Changed )
+	{
+		hParams.Set(1, class);
+		return MRES_ChangedHandled;
+	}
+
+	return MRES_Ignored;
+}
+
+MRESReturn DTR_CTerrorPlayer_SetClass_Post(int client, DHookParam hParams) // Forward "L4D_OnSetClass_Post"
+{
+	//PrintToServer("##### DTR_CTerrorPlayer_SetClass_Post");
+	if( client == -1 ) return MRES_Ignored;
+
+	int class = hParams.Get(1);
+
+	Call_StartForward(g_hFWD_CTerrorPlayer_SetClass_Post);
+	Call_PushCell(client);
+	Call_PushCell(class);
+	Call_Finish();
 
 	return MRES_Ignored;
 }
@@ -5221,7 +5331,7 @@ MRESReturn DTR_CTerrorPlayer_OnVomitedUpon(int client, DHookReturn hReturn, DHoo
 	if( !hParams.IsNull(1) )
 		a1 = hParams.Get(1);
 
-	int a2 = hParams.Get(2);
+	int a2 = g_bLeft4Dead2 ? hParams.Get(2) : hParams.Get(3);
 
 	Action aResult = Plugin_Continue;
 	Call_StartForward(g_hFWD_CTerrorPlayer_OnVomitedUpon);
@@ -5241,7 +5351,7 @@ MRESReturn DTR_CTerrorPlayer_OnVomitedUpon(int client, DHookReturn hReturn, DHoo
 	if( aResult == Plugin_Changed )
 	{
 		hParams.Set(1, a1);
-		hParams.Set(2, a2);
+		g_bLeft4Dead2 ? hParams.Set(2, a2) : hParams.Set(3, a2);
 		return MRES_ChangedHandled;
 	}
 
@@ -5256,7 +5366,7 @@ MRESReturn DTR_CTerrorPlayer_OnVomitedUpon_Post(int client, DHookReturn hReturn,
 	if( !hParams.IsNull(1) )
 		a1 = hParams.Get(1);
 
-	int a2 = hParams.Get(2);
+	int a2 = g_bLeft4Dead2 ? hParams.Get(2) : hParams.Get(3);
 
 	Call_StartForward(g_bBlock_CTerrorPlayer_OnVomitedUpon ? g_hFWD_CTerrorPlayer_OnVomitedUpon_PostHandled : g_hFWD_CTerrorPlayer_OnVomitedUpon_Post);
 	Call_PushCell(client);

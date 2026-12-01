@@ -1559,6 +1559,21 @@
 				"this"			"entity"
 			}
 
+			"L4DD::CTerrorPlayer::SetClass"
+			{
+				"signature"		"CTerrorPlayer::SetClass"
+				"callconv"		"thiscall"
+				"return"		"void"
+				"this"			"entity"
+				"arguments"
+				{
+					"a1"
+					{
+						"type"	"int"
+					}
+				}
+			}
+
 			"L4DD::CTerrorPlayer::MaterializeFromGhost"
 			{
 				"signature"		"CTerrorPlayer::MaterializeFromGhost"
@@ -2208,6 +2223,15 @@
 				"linux"		"7"
 			}
 
+			/*
+			* CBaseEntity::AcceptInput(char const*, CBaseEntity*, CBaseEntity*, variant_t, int)
+			*/
+			"CBaseEntity::AcceptInput"
+			{
+				"windows"	"44"
+				"linux"		"45"
+			}
+
 			"CBaseGrenade::Detonate"
 			{
 				"windows"	"346"
@@ -2347,14 +2371,6 @@
 				"linux"		"36"
 			}
 
-			// Can be found in "CTerrorPlayer::SetBecomeGhostAt": *((float *)this + 2816) = s2;
-			// 2816 * 4
-			"CTerrorPlayer::m_flBecomeGhostAt"
-			{
-				"windows"	"11284"
-				"linux"		"11264"
-			}
-
 			// Can be found in "CDirector::GetScriptScope(CDirector::ScriptLevels_t)"
 			"m_iszScriptId"
 			{
@@ -2367,6 +2383,14 @@
 			{
 				"windows"	"928"
 				"linux"		"948"
+			}
+
+			// Can be found in "CTerrorPlayer::SetBecomeGhostAt": *((float *)this + 2816) = s2;
+			// 2816 * 4
+			"CTerrorPlayer::m_flBecomeGhostAt"
+			{
+				"windows"	"11284"
+				"linux"		"11264"
 			}
 
 			"m_rescueCheckTimer"
@@ -2749,6 +2773,11 @@
 			{
 				"windows"	"2196"
 				"linux"		"2196"
+			}
+			"L4D2IntWeapon_AmmoType"
+			{
+				"windows"	"2128"
+				"linux"		"2128"
 			}
 
 			// L4D2FloatWeapon
