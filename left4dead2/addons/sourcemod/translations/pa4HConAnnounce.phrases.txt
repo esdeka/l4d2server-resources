@@ -1,21 +1,56 @@
 "Phrases"
 {
+	// Each phrase has a regular version (everyone) and an "...Admin" version (ADMFLAG_GENERIC).
+	// Set a language line to "" to send nothing to that group. Remove the other languages too,
+	// so they fall back to the empty "en" line. Regular versions are empty: non-admins see nothing.
+
 	"PlayerLoading"
 	{
-	    "#format"	    "{1:s}"
-		"en"			"Player {lightgreen}{1} {default}is connecting..."	
-		"ru"			"Игрок {lightgreen}{1} {default}присоединяется..."
+		"#format"	"{1:s}"
+		"en"		""
 	}
+	"PlayerLoadingAdmin"
+	{
+		"#format"	"{1:s}"
+		"en"		"Player {lightgreen}{1} {default}is connecting..."
+		"ru"		"Игрок {lightgreen}{1} {default}присоединяется..."
+	}
+
+	// {1} name, {2} location " (ITA, Foligno)" built by the plugin, empty when unknown, {3} hours
 	"PlayerJoin"
 	{
-		"#format"	    "{1:s},{2:s},{3:s},{4:s}"
-		"en"			"Player {lightgreen}{1} {default}({green}{2}, {3}{default}) connected! {green}{4}{default}h"	
-		"ru"			"Игрок {lightgreen}{1} {default}({green}{2}, {3}{default}) подключился! {green}{4}{default}ч"
+		"#format"	"{1:s},{2:s},{3:s}"
+		"en"		""
 	}
+	"PlayerJoinAdmin"
+	{
+		"#format"	"{1:s},{2:s},{3:s}"
+		"en"		"Player {lightgreen}{1}{default}{2} connected! {green}{3}{default}h"
+		"ru"		"Игрок {lightgreen}{1}{default}{2} подключился! {green}{3}{default}ч"
+	}
+
+	// Used when the Steam hours are unknown (0)
+	"PlayerJoinNoHours"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		""
+	}
+	"PlayerJoinNoHoursAdmin"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"Player {lightgreen}{1}{default}{2} connected!"
+		"ru"		"Игрок {lightgreen}{1}{default}{2} подключился!"
+	}
+
 	"PlayerDisconnect"
 	{
-		"#format"	   	"{1:s},{2:s}"
-		"en"			"Player {lightgreen}{1} {default}disconnected ({2})"	
-		"ru"			"Игрок {lightgreen}{1} {default}отключился ({2})"
+		"#format"	"{1:s},{2:s}"
+		"en"		""
+	}
+	"PlayerDisconnectAdmin"
+	{
+		"#format"	"{1:s},{2:s}"
+		"en"		"Player {lightgreen}{1} {default}disconnected ({2})"
+		"ru"		"Игрок {lightgreen}{1} {default}отключился ({2})"
 	}
 }
