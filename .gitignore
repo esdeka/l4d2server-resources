@@ -188,11 +188,13 @@
 # !/left4dead2/cfg/sourcemod/LMCCore.cfg
 # !/left4dead2/cfg/sourcemod/LMCSharedCvars.cfg
 
-# "Survivor Chat Character Select Menu" (1.7.1) by DeatChaos25, Mi123456, & Merudo modded by Huckster,Nico_Okasi
+# "Survivor Chat Character Select Menu" (1.7.2) 
+# Updated by Coll3n [12th Aug 2026]
 # https://forums.alliedmods.net/showthread.php?p=2845530#post2845530
 !/left4dead2/addons/sourcemod/plugins/survivor_chat_csm.smx
 !/left4dead2/addons/sourcemod/translations/survivor_chat_select.phrases.txt
 !/left4dead2/addons/sourcemod/data/survivor_chat_csm_data.cfg
+!/left4dead2/addons/sourcemod/scripting/survivor_chat_csm.sp
 
 # "Finale rescue vehicle fix for 5+ survivors" (1.2h-2026/8/4) by sorallll, edshot99, V10, CanadaRox, Harry
 # https://github.com/fbef0102/L4D1_2-Plugins/tree/master/l4d2_rescue_vehicle_multi https://forums.alliedmods.net/showthread.php?p=2845575#post2845575
