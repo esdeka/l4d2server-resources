@@ -93,6 +93,7 @@
 # https://github.com/pa4H/L4D2-pa4H-Plugins/tree/main/L4D2-Plugins/ConnectAnnounce
 !/left4dead2/addons/sourcemod/scripting/include/colors.inc
 !/left4dead2/addons/sourcemod/scripting/include/morecolors.inc
+!/left4dead2/addons/sourcemod/scripting/\[pa4H\]ConnectAnnounce.sp
 !/left4dead2/addons/sourcemod/scripting/compiled/\[pa4H\]ConnectAnnounce.smx
 !/left4dead2/addons/sourcemod/plugins/\[pa4H\]ConnectAnnounce.smx
 !/left4dead2/addons/sourcemod/translations/pa4HConAnnounce.phrases.txt
