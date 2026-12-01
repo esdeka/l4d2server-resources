@@ -458,8 +458,8 @@
 !/left4dead2/addons/sourcemod/plugins/drop_secondary.smx
 !/left4dead2/addons/sourcemod/gamedata/drop_secondary.txt
 
-# "[L4D1/2] Heartbeat (Revive & BW Fix)" (1.2h-2025/12/4) by SilverShot, Harry
-# https://github.com/fbef0102/L4D1_2-Plugins/tree/master/l4d_heartbeat
+# "[L4D1/2] Heartbeat (Revive & BW Fix)" (1.17) by SilverShot, Harry
+# https://github.com/fbef0102/L4D1_2-Plugins/tree/master/l4d_heartbeat https://forums.alliedmods.net/showthread.php?t=322132
 !/left4dead2/addons/sourcemod/plugins/l4d_heartbeat.smx
 
 # "LMC_Black_and_White_Notifier" (1.3h-2026/4/4) by Lux, Harry
