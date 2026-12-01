@@ -4,7 +4,7 @@ Left 4 Dead 2 dedicated server with Metamod + SourceMod and a curated plugin set
 
 ## Working agreement
 
-- Claude has **read-only** access to the server files (`left4dead2/`, `bin/`). Edits there are made by the user in VS Code. Propose changes as diffs or snippets.
+- Claude may edit files under `left4dead2/` with Edit/Write, but each edit needs the user's approval (`ask` rule in `.claude/settings.local.json`). Shell commands that write there (`cp`, `spcomp` output) also need approval. `bin/` stays read-only.
 - Other repo files (`.gitignore`, `resources/root/*`, `Dockerfile`) are edited only after the user approves the diff.
 - Never commit, push, restart or exec into the container. The user does that.
 - **Avoid editing plugin source (`.sp`) and recompiling unless absolutely necessary.** Prefer fixes that leave the plugin binaries untouched:
