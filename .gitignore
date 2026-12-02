@@ -351,7 +351,7 @@
 !/left4dead2/cfg/sourcemod/l4dscs.cfg
 # https://forums.alliedmods.net/showthread.php?p=2824437#post2824437 might be some new fixes
 
-# [L4D2] Fix Mixed Characters (1.7.1) by Forgetest
+# [L4D2] Fix Mixed Characters (1.7.1) [25/06/2026] by Forgetest
 # https://forums.alliedmods.net/showthread.php?p=2842335#post2842335
 # https://github.com/Target5150/MoYu_Server_Stupid_Plugins/tree/master/The%20Last%20Stand/l4d2_fix_character_mixed
 !/left4dead2/addons/sourcemod/plugins/l4d2_fix_character_mixed.smx
