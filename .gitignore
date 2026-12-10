@@ -484,7 +484,7 @@
 !/left4dead2/addons/sourcemod/translations/show_mic.phrases.txt
 !/left4dead2/cfg/sourcemod/show_mic.cfg
 
-# "Skill Detection (skeets, crowns, levels) Improved" (2.2h-2026/1/7) by Tabun & zonde306, Harry
+# "Skill Detection (skeets, crowns, levels) Improved" (3.1h-2026/11/15) by Tabun & zonde306, Harry
 # https://github.com/fbef0102/L4D1_2-Plugins/tree/master/l4d2_skill_detect
 !/left4dead2/addons/sourcemod/plugins/l4d2_skill_detect.smx
 !/left4dead2/addons/sourcemod/translations/l4d2_skill_detect.phrases.txt
