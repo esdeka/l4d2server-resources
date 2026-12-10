@@ -2,7 +2,8 @@
 {
 	// Each phrase has a regular version (everyone) and an "...Admin" version (ADMFLAG_GENERIC).
 	// Set a language line to "" to send nothing to that group. Remove the other languages too,
-	// so they fall back to the empty "en" line. Regular versions are empty: non-admins see nothing.
+	// so they fall back to the empty "en" line. Admins only ever get the "...Admin" version,
+	// so a message meant for everyone needs text in both versions.
 
 	"PlayerLoading"
 	{
@@ -12,7 +13,7 @@
 	"PlayerLoadingAdmin"
 	{
 		"#format"	"{1:s}"
-		"en"		""
+		"en"		"Player {lightgreen}{1} {default}is connecting..."
 	}
 
 	// {1} name, {2} location " (ITA, Foligno)" built by the plugin, empty when unknown, {3} hours
@@ -49,6 +50,6 @@
 	"PlayerDisconnectAdmin"
 	{
 		"#format"	"{1:s},{2:s}"
-		"en"		""
+		"en"		"Player {lightgreen}{1} {default}disconnected ({2})"
 	}
 }

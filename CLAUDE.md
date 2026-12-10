@@ -67,7 +67,7 @@ Left 4 Dead 2 dedicated server with Metamod + SourceMod and a curated plugin set
 
 ## Known issues / TODO
 
-- `[pa4H]ConnectAnnounce` is **locally patched** (version `2.0-local`): admin and regular phrase versions (`...Admin`, `ADMFLAG_GENERIC`), empty phrases aren't sent, and a join delay cvar `ConnectAnnounce_JoinDelay` (default 2s). The regular phrases are empty, so only admins see connect messages. Don't overwrite it with an upstream `.smx` without porting the patch.
+- `[pa4H]ConnectAnnounce` is **locally patched** (version `2.0-local`): admin and regular phrase versions (`...Admin`, `ADMFLAG_GENERIC`), empty phrases aren't sent, and a join delay cvar `ConnectAnnounce_JoinDelay` (default 2s). Admins only get the `...Admin` phrase (no fallback to the regular one). Connecting and disconnected messages are public; join messages (location, hours) are admin-only. Don't overwrite it with an upstream `.smx` without porting the patch.
 
 - LMCCore and LMC_SharedCvars were moved to `plugins/disabled/`, so `LMCL4D2CDeathHandler` and `LMCEDeathHandler` fail to load.
 - `.gitignore` still lists the old (non-`disabled/`) paths for cannounce, sm_translator, voteblocker and the LMC plugins. It also has stale entries: `LMC_L4D2_Menu_Choosing`, `x64/rip.ext.so`, `cfg/sourcemod/configs`.
