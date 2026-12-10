@@ -48,7 +48,9 @@ fi
 echo hostname \"${SERVER_NAME:-SDK}\" > left4dead2/cfg/private_env.cfg
 
 # Reset saved Survivor Chat Select characters (temporary per server run)
-printf '"SurvivorChatCSM"\n{\n}\n' > left4dead2/addons/sourcemod/data/survivor_chat_csm_data.cfg
+# Restore the tracked defaults from git; fall back to an empty file if that fails
+git -c safe.directory='*' checkout -- left4dead2/addons/sourcemod/data/survivor_chat_csm_data.cfg \
+  || printf '"SurvivorChatCSM"\n{\n}\n' > left4dead2/addons/sourcemod/data/survivor_chat_csm_data.cfg
 
 # Run Server
 
