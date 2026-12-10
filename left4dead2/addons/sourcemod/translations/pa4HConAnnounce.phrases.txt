@@ -7,13 +7,12 @@
 	"PlayerLoading"
 	{
 		"#format"	"{1:s}"
-		"en"		""
+		"en"		"Player {lightgreen}{1} {default}is connecting..."
 	}
 	"PlayerLoadingAdmin"
 	{
 		"#format"	"{1:s}"
-		"en"		"Player {lightgreen}{1} {default}is connecting..."
-		"ru"		"Игрок {lightgreen}{1} {default}присоединяется..."
+		"en"		""
 	}
 
 	// {1} name, {2} location " (ITA, Foligno)" built by the plugin, empty when unknown, {3} hours
@@ -45,12 +44,11 @@
 	"PlayerDisconnect"
 	{
 		"#format"	"{1:s},{2:s}"
-		"en"		""
+		"en"		"Player {lightgreen}{1} {default}disconnected ({2})"
 	}
 	"PlayerDisconnectAdmin"
 	{
 		"#format"	"{1:s},{2:s}"
-		"en"		"Player {lightgreen}{1} {default}disconnected ({2})"
-		"ru"		"Игрок {lightgreen}{1} {default}отключился ({2})"
+		"en"		""
 	}
 }
