@@ -17,6 +17,10 @@
 # Claude Code project docs
 !CLAUDE.md
 
+# Server variants (VARIANT env var)
+!/variants/
+!/variants/**
+
 # https://github.com/EsDeKa/l4d2server-resources
 # These are the custom plugins and config that should be versioned
 

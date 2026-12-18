@@ -42,6 +42,20 @@ Left 4 Dead 2 dedicated server with Metamod + SourceMod and a curated plugin set
    - Workflow: edit and test `./runServer.sh` (it's untracked), then copy the change to `resources/root/runServer_.sh` and push so CI rebuilds the image.
    - Before restarting or recreating the container, check that `./runServer.sh` and `resources/root/runServer_.sh` match (`diff runServer.sh resources/root/runServer_.sh`). Any change still only in the local copy is lost.
 
+## Variants (several servers with small differences)
+
+Each server has its own install folder (`/opt/docker/L4D2`, `/opt/docker/L4D2-60tick`, ...) and its own container. The env var `VARIANT=<name>` selects `variants/<name>/`, which `runServer.sh` applies on every start through `variants/apply.sh`. Without `VARIANT` nothing changes.
+
+- `plugins.txt`: `enable x.smx` / `disable x.smx` (moves between `plugins/` and `plugins/disabled/`)
+- `cfg/`: mirrors `left4dead2/cfg/`. Each cvar listed is set in the matching file, the rest of that file stays. Plugin cvars go in `cfg/sourcemod/<plugin>.cfg`, because those run after `server.cfg`.
+- `args.txt`: extra `srcds_run` launch options, such as `-tickrate 60`
+- `files/`: full-file overrides, copied onto the install root
+- Test on a copy: `ROOT=/path/to/copy variants/apply.sh <name>`. Never run it without `ROOT` in the main install, because it edits tracked files in place.
+- Removing a line from a variant doesn't restore the base value in an existing install. Run `git checkout -- <file>` there.
+- New server: copy the install folder (or start with an empty one and add the files that aren't in git), then add a compose service with a unique `container_name`, volume path, `SRCDS_PORT`, `+clientport` and `+tv_port`. Setting `command` replaces the image's CMD, so repeat `+map`, `+ip` and `+precache_all_survivors`.
+- An install is about 27 GB, 16 GB of it workshop content. Check free disk space first.
+- Existing installs get repo changes only through `git pull` there, or when the SourceMod version changes.
+
 ## `.gitignore` conventions
 
 - One block per plugin: a comment with name, version and date, a source URL, dependencies, then `!/path` lines for each file (`.smx`, `.sp`, gamedata, translations, `cfg/sourcemod/*.cfg`).

@@ -47,6 +47,20 @@ fi
 # Configure server name in separate cfg file
 echo hostname \"${SERVER_NAME:-SDK}\" > left4dead2/cfg/private_env.cfg
 
+# Apply the variant's plugins, cvars and launch options (variants/<name>/)
+VARIANT_ARGS=""
+if [ -n "${VARIANT}" ]; then
+    echo "-----------Applying variant ${VARIANT}-----------"
+    if ! bash variants/apply.sh "${VARIANT}"; then
+        echo "Variant ${VARIANT} failed, retrying in 10 seconds"
+        sleep 10
+        exit 1
+    fi
+    if [ -f "variants/${VARIANT}/args.txt" ]; then
+        VARIANT_ARGS=$(tr -d '\r' < "variants/${VARIANT}/args.txt")
+    fi
+fi
+
 # Reset saved Survivor Chat Select characters (temporary per server run)
 # Restore the tracked defaults from git; fall back to an empty file if that fails
 git -c safe.directory='*' checkout -- left4dead2/addons/sourcemod/data/survivor_chat_csm_data.cfg \
@@ -90,4 +104,5 @@ echo "-----------Starting srcds_run-----------"
     -steam_dir /home/steam/steamcmd                 \
     -steamcmd_script /home/steam/autoupdate.txt     \
     -port ${SRCDS_PORT}                             \
+    ${VARIANT_ARGS}                                 \
     $@

@@ -1,0 +1,5 @@
+# Template: copy this folder to variants/<name>/ and set VARIANT=<name>
+# enable  = move from plugins/disabled/ to plugins/
+# disable = move from plugins/ to plugins/disabled/
+enable sm_bhop.smx
+disable l4d_plane_crash.smx
