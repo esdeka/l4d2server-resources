@@ -1,1 +1,1 @@
--tickrate 60
+-tickrate 100
